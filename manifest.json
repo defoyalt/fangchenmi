@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "禁止偷懒（狠版）",
+  "version": "1.0.0",
+  "description": "访问指定域名时强制遮罩 30 秒并直接关闭标签页。",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_page": "options.html"
+}
